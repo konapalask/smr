@@ -13,14 +13,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenChat }) => {
 
   return (
     <footer className="relative bg-black text-white border-t border-white/10 overflow-hidden arch-grid-bg">
-      {/* Top Banner with Massive Architectural Signature */}
+      {/* Top Banner with Massive Architectural Signature & Official Logo */}
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16 pt-20 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end border-b border-white/10 pb-16">
-          <div className="lg:col-span-8 space-y-4">
-            <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-[0.3em] block">
-              SMR ARCHITECTURE — MONOGRAPH 2026
-            </span>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-light tracking-[-0.03em] leading-[1.05]">
+          <div className="lg:col-span-8 space-y-6">
+            <div className="flex items-center gap-4">
+              <img
+                src="/logosmr.png"
+                alt="SMR Architects"
+                className="h-10 sm:h-12 md:h-14 w-auto object-contain brightness-125"
+              />
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-[0.3em] px-2.5 py-1 rounded bg-white/[0.05] border border-white/10">
+                MONOGRAPH 2026
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-light tracking-[-0.03em] leading-[1.08]">
               Architecture
               <br />
               <span className="text-zinc-500">that moves with you.</span>
@@ -29,11 +37,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenChat }) => {
 
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-6">
             <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xs leading-relaxed">
-              We design monolithic structures, cultural pavilions, and responsive spaces across continents.
+              We design monolithic structures, cultural pavilions, and responsive spatial ecosystems across continents.
             </p>
             <button
               onClick={onOpenChat}
-              className="bg-white text-black px-8 py-3.5 rounded-full text-xs font-medium hover:bg-zinc-200 transition-all duration-300 cursor-pointer shadow-lg active:scale-95 flex items-center gap-2"
+              className="bg-white text-black px-8 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-zinc-200 transition-all duration-300 cursor-pointer shadow-xl active:scale-95 flex items-center gap-2"
             >
               <span>Start a Conversation</span>
               <ArrowUpRight size={15} />
@@ -75,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenChat }) => {
           {/* Column 2: Studios */}
           <div className="space-y-3">
             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-              Studios
+              Global Studios
             </span>
             <ul className="space-y-2 text-zinc-400">
               <li>Mumbai — Colaba Bay</li>
@@ -135,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenChat }) => {
 
         {/* Bottom Colophon */}
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-zinc-500 gap-4">
-          <span>© 2026 SMR ARCHITECTURE. ALL RIGHTS RESERVED.</span>
+          <span>© 2026 SMR ARCHITECTS. ALL RIGHTS RESERVED.</span>
           <div className="flex items-center gap-6">
             <span className="hover:text-zinc-300 transition-colors cursor-default">PRECISION</span>
             <span>·</span>

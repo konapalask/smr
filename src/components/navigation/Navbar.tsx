@@ -22,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 25);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -32,31 +32,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out px-4 sm:px-8 md:px-12 lg:px-16 ${
-          isScrolled ? 'pt-3 pb-2' : 'pt-5 pb-3'
+          isScrolled ? 'pt-2.5 pb-2' : 'pt-4 sm:pt-6 pb-3'
         }`}
       >
         <nav
-          className={`max-w-[1440px] mx-auto flex items-center justify-between transition-all duration-500 rounded-full px-5 py-2.5 ${
+          className={`max-w-[1440px] mx-auto flex items-center justify-between transition-all duration-500 rounded-full px-4 sm:px-6 py-2 ${
             isScrolled
-              ? 'bg-black/80 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/80 py-2'
-              : 'bg-black/40 backdrop-blur-md border border-white/10'
+              ? 'bg-black/85 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/90 py-1.5'
+              : 'bg-black/45 backdrop-blur-xl border border-white/10 shadow-lg'
           }`}
           aria-label="Main Navigation"
         >
-          {/* Logo */}
+          {/* Brand Logo */}
           <Link
             to="/"
-            className="text-lg md:text-xl font-semibold tracking-tighter text-white hover:opacity-80 transition-opacity focus:outline-none flex items-center gap-2 group"
+            className="flex items-center gap-3 focus:outline-none group py-1"
           >
-            <span className="inline-block w-2 h-2 rounded-full bg-white group-hover:scale-125 transition-transform" />
-            <span>SMR</span>
-            <span className="text-[10px] font-mono tracking-widest text-zinc-400 hidden sm:inline ml-1">
-              ARCH
-            </span>
+            <img
+              src="/logosmr.png"
+              alt="SMR Architects"
+              className="h-6 sm:h-7 md:h-8 w-auto object-contain transition-all duration-300 group-hover:brightness-125 group-hover:scale-[1.02]"
+            />
           </Link>
 
-          {/* Desktop Navigation Links with animated sliding underline */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          {/* Desktop Navigation Links with animated sliding indicator */}
+          <div className="hidden md:flex items-center gap-1 lg:gap-2 bg-white/[0.03] px-3 py-1 rounded-full border border-white/5">
             {navItems.map((item) => {
               const isActive =
                 item.path === '/'
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
                 <NavLink
                   key={item.name}
                   to={item.path}
-                  className={`relative px-4 py-1.5 text-xs lg:text-sm font-light tracking-wide transition-colors duration-300 ${
+                  className={`relative px-4 py-1.5 text-xs lg:text-[13px] font-light tracking-wide transition-colors duration-300 ${
                     isActive ? 'text-white font-normal' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -75,8 +75,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 rounded-full bg-white/10 border border-white/15"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-white/12 border border-white/20 shadow-[0_0_12px_rgba(255,255,255,0.1)]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
                 </NavLink>
@@ -89,9 +89,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
             <button
               type="button"
               onClick={onOpenChat}
-              className="bg-white text-black px-4 sm:px-5 py-1.5 rounded-full text-xs font-medium hover:bg-zinc-200 transition-all duration-300 cursor-pointer shadow-sm tracking-wide focus:outline-none focus:ring-2 focus:ring-white/50 active:scale-95"
+              className="relative group overflow-hidden bg-white text-black px-4 sm:px-6 py-2 rounded-full text-xs font-medium hover:bg-zinc-100 transition-all duration-300 cursor-pointer shadow-lg active:scale-95 flex items-center gap-2"
             >
-              Start a Chat
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="relative z-10 font-semibold tracking-wider uppercase text-[11px]">
+                Start a Chat
+              </span>
             </button>
 
             {/* Mobile Hamburger Button */}
@@ -101,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
               className="md:hidden p-2 text-zinc-300 hover:text-white focus:outline-none cursor-pointer rounded-full hover:bg-white/10 transition-colors"
               aria-label="Open menu"
             >
-              <Menu size={19} />
+              <Menu size={20} />
             </button>
           </div>
         </nav>

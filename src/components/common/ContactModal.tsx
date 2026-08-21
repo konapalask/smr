@@ -79,7 +79,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   Inquiry Received.
                 </h3>
                 <p className="text-zinc-400 max-w-md mx-auto text-sm sm:text-base font-light leading-relaxed">
-                  Thank you for reaching out. The studio directors at SMR Architecture will review your brief and initiate dialogue within 24 hours.
+                  Thank you for reaching out. The studio directors at SMR Architects will review your brief and initiate dialogue within 24 hours.
                 </p>
                 <div className="pt-4">
                   <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
@@ -89,10 +89,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </motion.div>
             ) : (
               <div>
-                <div className="mb-8 space-y-2">
-                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-[0.25em] block">
-                    CONSULTATION & COLLABORATION
-                  </span>
+                {/* Brand Header */}
+                <div className="mb-8 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src="/logosmr.png"
+                      alt="SMR Architects"
+                      className="h-7 w-auto object-contain"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-[0.25em] pl-3 border-l border-white/10">
+                      CONSULTATION
+                    </span>
+                  </div>
+
                   <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.03em] leading-tight">
                     Let's build
                     <br />
@@ -179,7 +188,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full bg-white text-black py-4 rounded-full font-medium hover:bg-zinc-200 transition-all duration-300 cursor-pointer text-xs md:text-sm uppercase tracking-wider shadow-lg active:scale-98"
+                      className="w-full bg-white text-black py-4 rounded-full font-semibold hover:bg-zinc-200 transition-all duration-300 cursor-pointer text-xs md:text-sm uppercase tracking-wider shadow-xl active:scale-98"
                     >
                       Start Conversation
                     </button>

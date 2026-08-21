@@ -4,9 +4,10 @@ import Hero from '../components/hero/Hero';
 import ArchitectureScene from '../components/3d/ArchitectureScene';
 import CategoryFilter from '../components/gallery/CategoryFilter';
 import AsymmetricGrid from '../components/gallery/AsymmetricGrid';
+import MaterialLab from '../components/home/MaterialLab';
 import Footer from '../components/common/Footer';
 import { projectsData } from '../data/projects';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface HomeProps {
@@ -37,7 +38,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
 
   return (
     <div className="bg-black text-white selection:bg-white selection:text-black">
-      {/* Signature Split Hero Experience with 3D Massing Study */}
+      {/* Signature Split Hero Experience with 3D Massing Study & Solar Simulation */}
       <Hero
         onOpenChat={onOpenChat}
         onExploreProjects={() => {
@@ -55,7 +56,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-white/10 pb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
               <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-[0.25em]">
                 CURATED ARCHITECTURAL ARCHIVE
               </span>
@@ -103,14 +104,17 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
         </AnimatePresence>
       </section>
 
+      {/* Interactive Materiality Tactile Laboratory */}
+      <MaterialLab />
+
       {/* Interactive 3D Spatial Craft Feature Section */}
-      <section className="border-t border-white/10 bg-zinc-950 py-20 lg:py-28 relative overflow-hidden arch-grid-bg">
+      <section className="border-t border-white/10 bg-black py-20 lg:py-28 relative overflow-hidden arch-grid-bg">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Narrative */}
             <div className="lg:col-span-5 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                <Sparkles size={14} className="text-zinc-400" />
                 <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-[0.25em]">
                   3D SPATIAL METHODOLOGY
                 </span>
@@ -127,7 +131,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
               <div className="pt-4 flex flex-wrap gap-4">
                 <Link
                   to="/design"
-                  className="bg-white text-black px-7 py-3 rounded-full text-xs md:text-sm font-medium hover:bg-zinc-200 transition-all inline-flex items-center gap-2"
+                  className="bg-white text-black px-7 py-3 rounded-full text-xs md:text-sm font-semibold uppercase tracking-wider hover:bg-zinc-200 transition-all inline-flex items-center gap-2 shadow-lg"
                 >
                   <span>Explore Design Principles</span>
                   <ArrowUpRight size={15} />
@@ -143,8 +147,8 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
 
             {/* Right Interactive 3D Canvas */}
             <div className="lg:col-span-7 relative">
-              <div className="rounded-2xl overflow-hidden bg-black/60 border border-white/10 p-2 sm:p-4 backdrop-blur-md">
-                <ArchitectureScene className="h-[400px] sm:h-[500px] w-full" />
+              <div className="rounded-2xl overflow-hidden bg-zinc-950/80 border border-white/15 p-2 sm:p-4 backdrop-blur-md shadow-2xl">
+                <ArchitectureScene className="h-[400px] sm:h-[500px] w-full" sunHour={16} />
               </div>
             </div>
           </div>
@@ -165,7 +169,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenChat }) => {
           <div className="pt-6">
             <button
               onClick={onOpenChat}
-              className="bg-white text-black px-9 py-4 rounded-full text-xs md:text-sm font-medium hover:bg-zinc-200 transition-all cursor-pointer shadow-2xl active:scale-95"
+              className="bg-white text-black px-9 py-4 rounded-full text-xs md:text-sm font-semibold uppercase tracking-wider hover:bg-zinc-200 transition-all cursor-pointer shadow-2xl active:scale-95"
             >
               Start a Conversation
             </button>
