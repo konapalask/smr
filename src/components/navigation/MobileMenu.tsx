@@ -10,11 +10,11 @@ interface MobileMenuProps {
 }
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Story', path: '/story' },
-  { name: 'Architecture', path: '/architecture' },
-  { name: 'Design', path: '/design' },
-  { name: 'Studio', path: '/studio' },
+  { num: '01', name: 'Home', path: '/' },
+  { num: '02', name: 'Story', path: '/story' },
+  { num: '03', name: 'Architecture', path: '/architecture' },
+  { num: '04', name: 'Design', path: '/design' },
+  { num: '05', name: 'Studio', path: '/studio' },
 ];
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenChat }) => {
@@ -25,40 +25,46 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenC
           initial={{ opacity: 0, y: '-100%' }}
           animate={{ opacity: 1, y: '0%' }}
           exit={{ opacity: 0, y: '-100%' }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 bg-black text-white flex flex-col justify-between p-8 md:hidden overflow-hidden"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-50 bg-black text-white flex flex-col justify-between p-6 sm:p-10 md:hidden overflow-hidden arch-grid-bg"
         >
           {/* Header */}
-          <div className="flex items-center justify-between">
-            <span className="text-2xl font-semibold tracking-tight">SMR</span>
+          <div className="flex items-center justify-between border-b border-white/10 pb-6">
+            <div className="flex items-center gap-2">
+              <span className="inline-block w-2 h-2 rounded-full bg-white" />
+              <span className="text-xl font-semibold tracking-tighter">SMR ARCHITECTURE</span>
+            </div>
             <button
               onClick={onClose}
-              className="p-2 text-white hover:text-gray-300 focus:outline-none cursor-pointer"
+              className="p-2 text-zinc-400 hover:text-white focus:outline-none cursor-pointer rounded-full border border-white/10 hover:border-white/30 transition-colors"
               aria-label="Close menu"
             >
-              <X size={28} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Links */}
-          <div className="flex flex-col space-y-6 my-auto">
+          <div className="flex flex-col space-y-4 my-auto py-6">
             {navLinks.map((link, idx) => (
               <motion.div
                 key={link.name}
-                initial={{ opacity: 0, x: -30 }}
+                initial={{ opacity: 0, x: -25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 + idx * 0.08, duration: 0.5 }}
+                transition={{ delay: 0.1 + idx * 0.06, duration: 0.4 }}
               >
                 <NavLink
                   to={link.path}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `text-4xl font-light tracking-tight transition-colors ${
-                      isActive ? 'text-white font-normal' : 'text-gray-400 hover:text-white'
+                    `flex items-baseline justify-between py-3 border-b border-white/5 transition-colors group ${
+                      isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
                     }`
                   }
                 >
-                  {link.name}
+                  <span className="text-3xl font-light tracking-tight group-hover:translate-x-1 transition-transform">
+                    {link.name}
+                  </span>
+                  <span className="text-xs font-mono text-zinc-500">{link.num}</span>
                 </NavLink>
               </motion.div>
             ))}
@@ -68,18 +74,21 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onOpenC
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-            className="pt-6 border-t border-white/10"
+            transition={{ delay: 0.4, duration: 0.4 }}
+            className="pt-6 border-t border-white/10 space-y-3"
           >
             <button
               onClick={() => {
                 onClose();
                 onOpenChat();
               }}
-              className="w-full bg-white text-black py-4 rounded-xl font-medium text-base hover:bg-gray-100 transition-colors cursor-pointer"
+              className="w-full bg-white text-black py-3.5 rounded-full font-medium text-sm hover:bg-zinc-200 transition-colors cursor-pointer"
             >
-              Start a Chat
+              Start a Conversation
             </button>
+            <p className="text-[11px] font-mono text-zinc-500 text-center uppercase tracking-widest">
+              Mumbai · Kyoto · London · Zurich
+            </p>
           </motion.div>
         </motion.div>
       )}

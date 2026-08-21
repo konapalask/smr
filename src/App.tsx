@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 
@@ -12,6 +12,16 @@ import Studio from './pages/Studio';
 import CustomCursor from './components/common/CustomCursor';
 import ContactModal from './components/common/ContactModal';
 import PageTransition from './components/animations/PageTransition';
+
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+
+  return null;
+};
 
 const AnimatedRoutes: React.FC<{ onOpenChat: () => void }> = ({ onOpenChat }) => {
   const location = useLocation();
@@ -77,6 +87,7 @@ export function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="relative min-h-screen bg-black text-white font-sans antialiased selection:bg-white selection:text-black">
         {/* Custom Context-aware Desktop Cursor */}
         <CustomCursor />

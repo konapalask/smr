@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
 export const CustomCursor: React.FC = () => {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [cursorText, setCursorText] = useState('');
   const [isHovered, setIsHovered] = useState(false);
+  const [isProjectCard, setIsProjectCard] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
@@ -21,18 +23,22 @@ export const CustomCursor: React.FC = () => {
 
       const cursorData = target.closest('[data-cursor]');
       if (cursorData) {
-        setCursorText(cursorData.getAttribute('data-cursor') || '');
+        const text = cursorData.getAttribute('data-cursor') || '';
+        setCursorText(text);
+        setIsProjectCard(true);
         setIsHovered(true);
-      } else if (target.closest('button, a, input, textarea')) {
+      } else if (target.closest('button, a, input, textarea, select')) {
         setCursorText('');
+        setIsProjectCard(false);
         setIsHovered(true);
       } else {
         setCursorText('');
+        setIsProjectCard(false);
         setIsHovered(false);
       }
     };
 
-    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMouseMove);
   }, []);
 
@@ -43,20 +49,34 @@ export const CustomCursor: React.FC = () => {
       className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
       aria-hidden="true"
     >
-      <div
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full transition-transform duration-100 ease-out ${
-          isHovered
-            ? cursorText
-              ? 'h-16 w-16 bg-white text-black text-xs font-semibold tracking-wider'
-              : 'h-8 w-8 bg-white/40 backdrop-blur-sm border border-white'
-            : 'h-4 w-4 bg-white/80'
-        }`}
-        style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`,
+      <motion.div
+        animate={{
+          x: position.x,
+          y: position.y,
+          width: isProjectCard ? 92 : isHovered ? 38 : 10,
+          height: isProjectCard ? 92 : isHovered ? 38 : 10,
+          opacity: 1,
         }}
+        transition={{
+          type: 'spring',
+          stiffness: 700,
+          damping: 45,
+          mass: 0.25,
+        }}
+        className={`fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full transition-colors duration-200 ${
+          isProjectCard
+            ? 'bg-white text-black font-mono text-[10px] uppercase font-semibold tracking-wider text-center p-2 shadow-2xl shadow-white/30'
+            : isHovered
+            ? 'bg-white/20 border border-white/40 backdrop-blur-sm'
+            : 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]'
+        }`}
       >
-        {cursorText}
-      </div>
+        {isProjectCard && cursorText && (
+          <span className="leading-tight select-none pointer-events-none text-center">
+            {cursorText}
+          </span>
+        )}
+      </motion.div>
     </div>
   );
 };
